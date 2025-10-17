@@ -19,6 +19,7 @@ package com.example.dessertclicker
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -123,7 +124,111 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
         Log.d(TAG, "onDestroy Called")
     }
+
 }
+
+private fun navegador(intentContext: Context) {
+    val sendIntent = Intent().apply {
+        action = Intent.ACTION_SEND
+        putExtra(
+            Intent.EXTRA_TEXT,
+            intentContext.getString(R.string.share_text)
+        )
+        data = Uri.parse("https://aguascalientes.tecnm.mx/")
+    }
+
+    val shareIntent = Intent.createChooser(sendIntent, null)
+
+    try {
+        ContextCompat.startActivity(intentContext, shareIntent, null)
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(
+            intentContext,
+            intentContext.getString(R.string.sharing_not_available),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+private fun correo(intentContext: Context) {
+    val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+        data = Uri.parse("mailto:")
+        putExtra(
+            Intent.EXTRA_EMAIL, arrayOf("julioviper9@gmail.com:"))
+        putExtra(
+            Intent.EXTRA_SUBJECT, "Asunto del correo")
+        putExtra(
+            Intent.EXTRA_TEXT, "Hola, prueba de Correo!")
+
+    }
+
+    val shareIntent = Intent.createChooser(emailIntent, null)
+
+    try {
+        ContextCompat.startActivity(intentContext, shareIntent, null)
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(
+            intentContext,
+            intentContext.getString(R.string.sharing_not_available),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+
+private fun llamada(intentContext: Context) {
+    val sendIntent= Intent().apply {
+        action = Intent.ACTION_DIAL
+        data = Uri.parse("tel:4491851273")
+    }
+
+    val shareIntent = Intent.createChooser(sendIntent, null)
+
+    try {
+        ContextCompat.startActivity(intentContext, shareIntent, null)
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(
+            intentContext,
+            intentContext.getString(R.string.sharing_not_available),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+
+private fun texto(intentContext: Context) {
+    val sendIntent= Intent().apply {
+        action = Intent.ACTION_SEND
+        type = "text/plain"
+    }
+
+    val shareIntent = Intent.createChooser(sendIntent, null)
+
+    try {
+        ContextCompat.startActivity(intentContext, shareIntent, null)
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(
+            intentContext,
+            intentContext.getString(R.string.sharing_not_available),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+
+private fun maps(intentContext: Context) {
+    val ubicacion = Uri.parse("geo:0,0?q=aguascalientes")
+    val sendIntent = Intent(Intent.ACTION_VIEW, ubicacion)
+    sendIntent.setPackage("com.google.android.apps.maps")
+
+    val shareIntent = Intent.createChooser(sendIntent, null)
+    try {
+        ContextCompat.startActivity(intentContext, shareIntent, null)
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(
+            intentContext,
+            intentContext.getString(R.string.sharing_not_available),
+            Toast.LENGTH_LONG
+        ).show()
+    }
+}
+
 
 /**
  * Determine which dessert to show.
@@ -197,10 +302,10 @@ private fun DessertClickerApp(
             val layoutDirection = LocalLayoutDirection.current
             DessertClickerAppBar(
                 onShareButtonClicked = {
-                    shareSoldDessertsInformation(
-                        intentContext = intentContext,
-                        dessertsSold = dessertsSold,
-                        revenue = revenue
+                    maps(
+                        intentContext = intentContext
+                        //dessertsSold = dessertsSold,
+                        //revenue = revenue
                     )
                 },
                 modifier = Modifier
